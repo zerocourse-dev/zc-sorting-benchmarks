@@ -1,0 +1,16 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$LOAD_PATH.unshift File.expand_path("../lib", __dir__)
+require "sorts/insertion_sort"
+require "sorts/selection_sort"
+require "sorts/bubble_sort"
+require "sorts/merge_sort"
+require "sorts/quicksort"
+require "sorts/heapsort"
+require "sorts/counting_sort"
+require "sorts/radix_sort"
+require "benchmarker"
+
+sizes = ARGV.empty? ? [ 100, 1000, 10_000 ] : ARGV.map(&:to_i)
+puts Benchmarker.new(sizes: sizes).measure!.to_csv
